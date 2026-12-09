@@ -4,7 +4,9 @@
 
 ## 安装
 
-将仓库克隆到 Codex 的 skills 目录：
+将仓库克隆到对应工具的 skills 目录。
+
+### Codex
 
 ```sh
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
@@ -12,6 +14,15 @@ git clone https://github.com/AIGC-Xavier/ui-motion-skill.git "${CODEX_HOME:-$HOM
 ```
 
 安装后重启 Codex。
+
+### Claude Code
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+git clone https://github.com/AIGC-Xavier/ui-motion-skill.git "$HOME/.claude/skills/ui-motion"
+```
+
+安装后输入 `/ui-motion` 并说明要调整的组件和预期效果。技能会在本机的各个项目中可用，详见 [Claude Code 技能文档](https://code.claude.com/docs/en/skills)。
 
 ## 使用
 
@@ -40,7 +51,7 @@ Codex 也可以在相关 Web/H5 动效任务中自动选择这个 skill。各类
 node scripts/serve-demo.mjs
 ```
 
-在你自己的浏览器中打开本地地址 `http://127.0.0.1:8766/`（仅本机可访问，没有在线演示），可以体验按钮状态、浮层开合、数值变化和列表重排，也可以尝试中途取消、连续触发和键盘导航。
+在你自己的浏览器中打开服务器打印的地址（仅本机可访问，没有在线演示），可以体验按钮状态、浮层开合、数值变化和列表重排，也可以尝试中途取消、连续触发和键盘导航。
 
 ## 动效工具
 
@@ -68,7 +79,7 @@ node scripts/validate.mjs
 
 ## 许可证
 
-暂未指定分发许可证。
+本仓库采用 MIT 许可证，详见 [LICENSE](LICENSE)。
 
 ---
 
@@ -80,7 +91,9 @@ A UI motion skill for Codex, for Web and H5. It covers button feedback, overlay 
 
 ## Installation
 
-Clone the repository into Codex's skills directory:
+Clone the repository into the skills directory of the tool you use.
+
+### Codex
 
 ```sh
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
@@ -88,6 +101,15 @@ git clone https://github.com/AIGC-Xavier/ui-motion-skill.git "${CODEX_HOME:-$HOM
 ```
 
 Restart Codex after installation.
+
+### Claude Code
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+git clone https://github.com/AIGC-Xavier/ui-motion-skill.git "$HOME/.claude/skills/ui-motion"
+```
+
+After installation, type `/ui-motion` and describe the component and the expected effect. The skill is available across projects on this machine; see the [Claude Code skills documentation](https://code.claude.com/docs/en/skills).
 
 ## Usage
 
@@ -116,7 +138,7 @@ Run the following command in the repository directory; it needs Node.js 22 or la
 node scripts/serve-demo.mjs
 ```
 
-Then open the local address `http://127.0.0.1:8766/` in your own browser (reachable only on your own machine; there is no hosted online demo). You can try button states, overlay open/close, value changes and list reordering, as well as cancelling mid-way, triggering repeatedly, and keyboard navigation.
+Then open the address printed by the server in your own browser (reachable only on your own machine; there is no hosted online demo). You can try button states, overlay open/close, value changes and list reordering, as well as cancelling mid-way, triggering repeatedly, and keyboard navigation.
 
 ## Motion utilities
 
@@ -144,4 +166,4 @@ The tests check state switching, cancellation, repeated triggers, reduced-motion
 
 ## License
 
-No distribution license specified yet.
+This repository is licensed under the MIT License, see [LICENSE](LICENSE).
