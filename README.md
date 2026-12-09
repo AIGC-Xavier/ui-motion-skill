@@ -69,3 +69,79 @@ node scripts/validate.mjs
 ## 许可证
 
 暂未指定分发许可证。
+
+---
+
+# English
+
+# ui-motion
+
+A UI motion skill for Codex, for Web and H5. It covers button feedback, overlay open/close, navigation switching, list reordering, and more, and checks rapid clicks, interrupted animations, and keyboard interaction. The repository includes runnable examples so you can try the effects directly.
+
+## Installation
+
+Clone the repository into Codex's skills directory:
+
+```sh
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+git clone https://github.com/AIGC-Xavier/ui-motion-skill.git "${CODEX_HOME:-$HOME/.codex}/skills/ui-motion"
+```
+
+Restart Codex after installation.
+
+## Usage
+
+In a conversation, type `$ui-motion` and describe the component and the expected effect. For example:
+
+```text
+$ui-motion Add open and close transitions to this overlay, keep the current layout, and check rapid open/close and keyboard interaction.
+```
+
+Codex can also pick this skill automatically for relevant Web/H5 motion tasks. Details for each scenario:
+
+| Scenario | Guide |
+| --- | --- |
+| Buttons, loading and completion states | [Press and status feedback](recipes/press-and-status.md) |
+| Overlays, menus and floating layers | [Enter and exit](recipes/presence-and-overlays.md) |
+| Options, tabs and navigation | [Selection and navigation](recipes/selection-and-navigation.md) |
+| List reordering, dragging and gestures | [Reorder and gestures](recipes/reorder-and-gestures.md) |
+| Input, validation and notifications | [Forms and feedback](recipes/forms-and-feedback.md) |
+| Values, charts and content changes | [Data and content](recipes/data-and-content.md) |
+
+## Preview examples
+
+Run the following command in the repository directory; it needs Node.js 22 or later:
+
+```sh
+node scripts/serve-demo.mjs
+```
+
+Then open the local address `http://127.0.0.1:8766/` in your own browser (reachable only on your own machine; there is no hosted online demo). You can try button states, overlay open/close, value changes and list reordering, as well as cancelling mid-way, triggering repeatedly, and keyboard navigation.
+
+## Motion utilities
+
+[runtime/motion.mjs](runtime/motion.mjs) provides four functions to use as needed, built on browser-native APIs with no extra dependencies:
+
+| Function | Purpose |
+| --- | --- |
+| `shiftLabel` | Switch text labels |
+| `animateValue` | Smoothly transition between two values |
+| `setPresence` | Control an element's enter, exit and visibility |
+| `animateLayout` | Transition to the new position after a layout change |
+
+If a project already has a motion solution, prefer it. Function arguments, cancellation and usage limits are in the [runtime notes](references/verification.md#bundled-runtime-contract).
+
+## Running checks
+
+Run in the repository directory, no dependencies to install. CI uses Node.js 22:
+
+```sh
+node --test tests/*.test.mjs
+node scripts/validate.mjs
+```
+
+The tests check state switching, cancellation, repeated triggers, reduced-motion behaviour and more; the validator checks the skill configuration, file structure and documentation links. Actual visual effects and keyboard interaction need to be confirmed in a browser; the check points for a specific project are in the [verification guide](references/verification.md).
+
+## License
+
+No distribution license specified yet.
